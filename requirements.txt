@@ -1,0 +1,30 @@
+# Core LangChain (compatible set)
+langchain==0.3.0
+langchain-community==0.3.0
+langchain-chroma==0.2.0
+langchain-text-splitters==0.3.0
+langchain-mistralai==0.2.0
+
+# Vector database
+chromadb==0.4.24 
+posthog==3.5.0
+
+# Document loader
+pypdf==4.0.0
+
+# Environment & utilities
+python-dotenv==1.0.0
+tiktoken==0.7.0
+
+# Evaluation (optional)
+rouge-score==0.1.2
+nltk==3.9.0
+
+# Local embeddings fallback (optional)
+sentence-transformers==3.0.0
+
+
+# Evaluation dependencies
+rouge-score==0.1.2
+nltk==3.9.0
+numpy==1.26.4

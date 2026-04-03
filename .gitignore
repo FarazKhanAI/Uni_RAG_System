@@ -1,0 +1,72 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+UNI_RAG_env/   # your conda environment name
+
+# Environment variables (contains API keys)
+.env
+.env.local
+.env.*.local
+
+# # ChromaDB vector database (large binary files)
+# chroma_db/
+# chroma/
+# *.sqlite3
+# *.parquet
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Streamlit
+.streamlit/secrets.toml
+.streamlit/config.toml
+
+# IDE / Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs and databases
+*.log
+*.sql
+*.sqlite
+*.db
+
+# Evaluation outputs (optional – commit only if needed)
+evaluation_results.json
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Python egg metadata
+*.egg-info/
+*.egg
+dist/
+build/
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Hugging Face cache (optional – large)
+.huggingface/
+cache/

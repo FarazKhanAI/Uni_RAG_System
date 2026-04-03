@@ -1,0 +1,43 @@
+================================================================================
+        DOCUMENT-BASED Q&A SYSTEM FOR UNIVERSITY RULES – SYSTEM TEMPLATE
+================================================================================
+
+1. SYSTEM OVERVIEW
+   A RAG (Retrieval-Augmented Generation) system that answers user questions
+   about university rules and regulations using a pre‑built vector database
+   (ChromaDB) and a Mistral LLM API.
+
+2. COMPONENTS
+   a) PDF Source: UG-Porspectus-2024-25.pdf (104 pages, 464 chunks after split)
+   b) Vector Database: ChromaDB stored locally in './chroma_db'
+   c) Embedding Model: Mistral‑embed (via Mistral API)
+   d) LLM for Answer Generation: Mistral Large (or Small) via ChatMistralAI
+   e) Orchestration: LangChain (RetrievalQA chain)
+
+3. WORKFLOW
+   Step 1 – User asks a question (e.g., "What is the admission deadline?")
+   Step 2 – Question is embedded using the same Mistral‑embed model.
+   Step 3 – ChromaDB performs similarity search to retrieve top‑4 relevant text chunks.
+   Step 4 – Retrieved chunks + user question are fed into a prompt template.
+   Step 5 – Mistral LLM generates an answer strictly from the provided context.
+   Step 6 – If the question is irrelevant (not about university rules), the LLM
+            is instructed to refuse politely.
+
+4. PROMPT DESIGN (Relevance Filtering)
+   The system prompt explicitly tells the LLM:
+   - Use ONLY the provided context.
+   - If the context does not contain the answer, say "I cannot find this information..."
+   - If the question is completely unrelated to university rules (e.g., "What is AI?"),
+     respond with "I am designed only for university rules and regulations questions."
+
+5. DEPLOYMENT
+   - Run `python code.py` in the terminal.
+   - Type your question and press Enter.
+   - Type 'exit' to quit.
+
+6. EVALUATION METRICS (planned for Evaluation.py)
+   - Retrieval Hit Rate @ k (k=4)
+   - Answer relevance (manual or BERTScore)
+   - Response time per query
+
+================================================================================
